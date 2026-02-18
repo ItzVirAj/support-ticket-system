@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+backend/venv/
+
+# Django
+db.sqlite3
+*.log
+
+# Node
+node_modules/
+
+# Environment files
+.env
+
+# OS
+.DS_Store
+Thumbs.db
