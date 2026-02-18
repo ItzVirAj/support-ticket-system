@@ -52,43 +52,56 @@ function TicketForm({ onTicketCreated }) {
   };
 
   return (
-    <form onSubmit={handleSubmitTicket}>
+  <form onSubmit={handleSubmitTicket}>
 
-      <h2>Create Ticket</h2>
+    <h2 className="section-title">Create Ticket</h2>
 
+    <div className="form-group">
       <input
+        className="form-input"
         placeholder="Title"
         value={titleInput}
         onChange={(e) => setTitleInput(e.target.value)}
       />
+    </div>
 
-      <br /><br />
-
+    <div className="form-group">
       <textarea
+        className="form-textarea"
         placeholder="Describe issue"
         value={descriptionInput}
         onChange={(e) => setDescriptionInput(e.target.value)}
       />
+    </div>
 
-      <br /><br />
-
-      <button type="button" onClick={handleAutoClassify}>
+    <div className="form-group">
+      <button
+        type="button"
+        className="action-button"
+        onClick={handleAutoClassify}
+      >
         Auto Classify
       </button>
 
-      <br /><br />
-
-      <div>Category: {categoryInput}</div>
-      <div>Priority: {priorityInput}</div>
-
-      <br />
-
-      <button type="submit">
+      <button
+        type="submit"
+        className="action-button"
+      >
         Create Ticket
       </button>
+    </div>
 
-    </form>
-  );
+    <div className="sub-info">
+      Category: <b>{categoryInput}</b>
+    </div>
+
+    <div className="sub-info">
+      Priority: <b>{priorityInput}</b>
+    </div>
+
+  </form>
+);
+
 }
 
 export default TicketForm;

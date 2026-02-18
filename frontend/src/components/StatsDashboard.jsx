@@ -25,50 +25,53 @@ function StatsDashboard({ refreshSignal }) {
   return (
     <div>
 
-      <h2>Ticket Stats</h2>
+      <h2 className="section-title">Ticket Stats</h2>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: "12px",
-          marginBottom: "20px",
-        }}
-      >
-        <div style={{ border: "1px solid #ccc", padding: "12px" }}>
-          <h3>Total Tickets</h3>
-          <p>{statsData.total_tickets}</p>
+      <div className="stats-grid">
+
+        <div className="stat-card">
+          <p className="stat-title">Total Tickets</p>
+          <div className="stat-number">
+            {statsData.total_tickets}
+          </div>
         </div>
 
-        <div style={{ border: "1px solid #ccc", padding: "12px" }}>
-          <h3>Open Tickets</h3>
-          <p>{statsData.open_tickets}</p>
+        <div className="stat-card">
+          <p className="stat-title">Open Tickets</p>
+          <div className="stat-number">
+            {statsData.open_tickets}
+          </div>
         </div>
 
-        <div style={{ border: "1px solid #ccc", padding: "12px" }}>
-          <h3>Avg / Day</h3>
-          <p>{statsData.avg_tickets_per_day}</p>
+        <div className="stat-card">
+          <p className="stat-title">Avg / Day</p>
+          <div className="stat-number">
+            {statsData.avg_tickets_per_day}
+          </div>
         </div>
+
       </div>
 
-      <div style={{ display: "flex", gap: "30px" }}>
+      <div className="breakdown-wrapper">
 
-        <div>
-          <h3>Priority Breakdown</h3>
+        <div className="breakdown-block">
+          <h3 className="breakdown-title">Priority Breakdown</h3>
+
           {Object.entries(statsData.priority_breakdown).map(
             ([key, value]) => (
-              <div key={key}>
+              <div key={key} className="breakdown-item">
                 {key}: {value}
               </div>
             )
           )}
         </div>
 
-        <div>
-          <h3>Category Breakdown</h3>
+        <div className="breakdown-block">
+          <h3 className="breakdown-title">Category Breakdown</h3>
+
           {Object.entries(statsData.category_breakdown).map(
             ([key, value]) => (
-              <div key={key}>
+              <div key={key} className="breakdown-item">
                 {key}: {value}
               </div>
             )

@@ -30,3 +30,12 @@ export const classifyTicketText = (descriptionText) => {
     description: descriptionText,
   });
 };
+
+export const updateTicketStatus = (ticketId, payloadData) => {
+  return backendClient.patch(`/tickets/${ticketId}/`, payloadData);
+};
+
+export const deleteTicketItem = (ticketId) => {
+  return backendClient.delete(`/tickets/${ticketId}/`);
+};
+
