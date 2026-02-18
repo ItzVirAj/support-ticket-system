@@ -43,11 +43,11 @@ class TicketListCreateView(generics.ListCreateAPIView):
 
         return freshTicketList
 
-
-class TicketUpdateView(generics.UpdateAPIView):
+class TicketUpdateView(generics.RetrieveUpdateDestroyAPIView):
 
     queryset = SupportTicket.objects.all()
     serializer_class = SupportTicketSerializer
+
 
 class TicketStatsView(APIView):
 
