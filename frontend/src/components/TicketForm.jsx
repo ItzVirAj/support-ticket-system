@@ -4,7 +4,7 @@ import {
   classifyTicketText,
 } from "../api/ticketApi";
 
-function TicketForm() {
+function TicketForm({ onTicketCreated }) {
 
   const [titleInput, setTitleInput] = useState("");
   const [descriptionInput, setDescriptionInput] = useState("");
@@ -33,6 +33,11 @@ function TicketForm() {
         category: categoryInput,
         priority: priorityInput,
       });
+
+      // trigger list refresh in parent
+      if (onTicketCreated) {
+        onTicketCreated();
+      }
 
       setTitleInput("");
       setDescriptionInput("");
