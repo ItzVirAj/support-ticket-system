@@ -149,21 +149,3 @@ API keys are managed via environment variables.
 
 Admin role is simulated in frontend for assessment purposes.
 
-👨‍💻 Author
-
-Support Ticket System – Technical Assessment Project
-
-
----
-
-### ⭐ PRO TIP (important for submission)
-
-After creating README:
-
-✔ Place it in **project root** (same level as docker-compose.yml)
-
----
-
-If you want, I can also give you:
-
-🔥 **“Senior-level polished README”** (the kind that instantly impresses reviewers — layout + badges
