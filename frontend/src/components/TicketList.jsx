@@ -8,16 +8,26 @@ import {
 function TicketList({ refreshSignal, currentRole }) {
 
   const [ticketItems, setTicketItems] = useState([]);
+
   const [statusFilter, setStatusFilter] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [searchText, setSearchText] = useState("");
+
   const [isLoading, setIsLoading] = useState(false);
 
+  // ---------- LOAD FROM BACKEND (SERVER FILTERING) ----------
   const loadTickets = async () => {
     setIsLoading(true);
 
     try {
-      const response = await fetchTicketList();
+      const response = await fetchTicketList({
+        status: statusFilter,
+        priority: priorityFilter,
+        category: categoryFilter,
+        search: searchText,
+      });
+
       setTicketItems(response.data);
     } catch (error) {
       console.log("Load tickets error:", error);
@@ -28,10 +38,9 @@ function TicketList({ refreshSignal, currentRole }) {
 
   useEffect(() => {
     loadTickets();
-  }, [refreshSignal]);
+  }, [refreshSignal, statusFilter, priorityFilter, categoryFilter, searchText]);
 
   // ---------- ADMIN ACTIONS ----------
-
   const handleStatusChange = async (ticketId, newStatus) => {
     try {
       await updateTicketStatus(ticketId, {
@@ -52,27 +61,26 @@ function TicketList({ refreshSignal, currentRole }) {
     }
   };
 
-  // ---------- FILTER LOGIC ----------
-
-  const filteredTickets = ticketItems.filter((singleTicket) => {
-
-    if (statusFilter && singleTicket.status !== statusFilter) return false;
-    if (priorityFilter && singleTicket.priority !== priorityFilter) return false;
-    if (categoryFilter && singleTicket.category !== categoryFilter) return false;
-
-    return true;
-  });
-
   return (
     <div>
 
       <h2 className="section-title">Tickets</h2>
+
+      {/* SEARCH */}
+      <input
+        className="form-input"
+        placeholder="Search by title or description..."
+        value={searchText}
+        onChange={(e) => setSearchText(e.target.value)}
+        style={{ marginBottom: "12px" }}
+      />
 
       {/* FILTERS */}
       <div style={{ marginBottom: "16px", display: "flex", gap: "10px" }}>
 
         <select
           className="form-select"
+          value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
           <option value="">All Status</option>
@@ -84,6 +92,7 @@ function TicketList({ refreshSignal, currentRole }) {
 
         <select
           className="form-select"
+          value={priorityFilter}
           onChange={(e) => setPriorityFilter(e.target.value)}
         >
           <option value="">All Priority</option>
@@ -95,6 +104,7 @@ function TicketList({ refreshSignal, currentRole }) {
 
         <select
           className="form-select"
+          value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
         >
           <option value="">All Category</option>
@@ -114,72 +124,68 @@ function TicketList({ refreshSignal, currentRole }) {
       )}
 
       {/* EMPTY */}
-      {!isLoading && filteredTickets.length === 0 && (
+      {!isLoading && ticketItems.length === 0 && (
         <div className="empty-state">
           No tickets found.
         </div>
       )}
 
-      {/* TICKET LIST */}
-      {!isLoading && filteredTickets.map((ticketItem) => (
-        <div key={ticketItem.id} className="ticket-card">
+      {/* LIST */}
+      {!isLoading &&
+        ticketItems.map((ticketItem) => (
+          <div key={ticketItem.id} className="ticket-card">
 
-          <h3 className="ticket-title">
-            {ticketItem.title}
-          </h3>
+            <h3 className="ticket-title">{ticketItem.title}</h3>
 
-          <p className="ticket-description">
-            {ticketItem.description}
-          </p>
+            <p className="ticket-description">
+              {ticketItem.description}
+            </p>
 
-          <div className="badge-row">
+            <div className="badge-row">
+              <span className="badge badge-category">
+                {ticketItem.category}
+              </span>
 
-            <span className="badge badge-category">
-              {ticketItem.category}
-            </span>
+              <span className="badge badge-priority">
+                {ticketItem.priority}
+              </span>
 
-            <span className="badge badge-priority">
-              {ticketItem.priority}
-            </span>
-
-            <span
-              className={`badge badge-status badge-status-${ticketItem.status}`}
-            >
-              {ticketItem.status}
-            </span>
-
-          </div>
-
-          {/* ADMIN CONTROLS (ROLE PROTECTED) */}
-          {currentRole === "admin" && (
-            <div style={{ marginTop: "12px", display: "flex", gap: "10px" }}>
-
-              <select
-                className="form-select"
-                value={ticketItem.status}
-                onChange={(e) =>
-                  handleStatusChange(ticketItem.id, e.target.value)
-                }
-                style={{ maxWidth: "170px" }}
+              <span
+                className={`badge badge-status badge-status-${ticketItem.status}`}
               >
-                <option value="open">open</option>
-                <option value="in_progress">in_progress</option>
-                <option value="resolved">resolved</option>
-                <option value="closed">closed</option>
-              </select>
-
-              <button
-                className="action-button"
-                onClick={() => handleDeleteTicket(ticketItem.id)}
-              >
-                Delete
-              </button>
-
+                {ticketItem.status}
+              </span>
             </div>
-          )}
 
-        </div>
-      ))}
+            {/* ADMIN CONTROLS */}
+            {currentRole === "admin" && (
+              <div style={{ marginTop: "12px", display: "flex", gap: "10px" }}>
+
+                <select
+                  className="form-select"
+                  value={ticketItem.status}
+                  onChange={(e) =>
+                    handleStatusChange(ticketItem.id, e.target.value)
+                  }
+                  style={{ maxWidth: "170px" }}
+                >
+                  <option value="open">open</option>
+                  <option value="in_progress">in_progress</option>
+                  <option value="resolved">resolved</option>
+                  <option value="closed">closed</option>
+                </select>
+
+                <button
+                  className="action-button"
+                  onClick={() => handleDeleteTicket(ticketItem.id)}
+                >
+                  Delete
+                </button>
+
+              </div>
+            )}
+          </div>
+        ))}
 
     </div>
   );

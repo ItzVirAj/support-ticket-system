@@ -5,9 +5,12 @@ const backendClient = axios.create({
 });
 
 // GET tickets
-export const fetchTicketList = () => {
-  return backendClient.get("/tickets/");
+export const fetchTicketList = (filters = {}) => {
+  return backendClient.get("/tickets/", {
+    params: filters,
+  });
 };
+
 
 // CREATE ticket
 export const createTicketItem = (ticketData) => {
