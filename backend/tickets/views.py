@@ -2,6 +2,7 @@ from django.db.models import Count, Avg
 from django.db.models.functions import TruncDate
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from .llm_helper import getSmartTicketSuggestion
 
 
 from django.shortcuts import render
@@ -96,3 +97,24 @@ class TicketStatsView(APIView):
             "priority_breakdown": priorityBreakdown,
             "category_breakdown": categoryBreakdown,
         })
+class TicketClassifyView(APIView):
+
+    def post(self, request):
+
+        incomingDescription = request.data.get("description")
+
+        if not incomingDescription:
+            return Response(
+                {"error": "description required"},
+                status=400
+            )
+
+        suggestionResult = getSmartTicketSuggestion(incomingDescription)
+
+        if suggestionResult is None:
+            return Response({
+                "suggested_category": "general",
+                "suggested_priority": "medium",
+            })
+
+        return Response(suggestionResult)
